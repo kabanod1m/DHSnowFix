@@ -15,13 +15,13 @@ public abstract class BlocksMixin {
             method = "<clinit>()V",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/block/AbstractBlock$Settings;create()Lnet/minecraft/block/AbstractBlock$Settings;"),
             slice = @Slice(
-                    from = @At(value = "NEW", target = "Lnet/minecraft/block/SnowBlock;"),
+                    from = @At(value = "CONSTANT", target = "Lnet/minecraft/block/SnowBlock;", args = "stringValue=snow"),
                     to = @At(value = "FIELD", target = "Lnet/minecraft/block/Blocks;SNOW:Lnet/minecraft/block/Block;", opcode = Opcodes.PUTSTATIC)
             )
     )
     private static AbstractBlock.Settings inject_create () {
         return AbstractBlock.Settings.create()
                 .nonOpaque(); // this is one of the two things required for Distant Horizons to avoid this block
-    } // this however makes the renderer render all sides of the snow layer, including those which are next to other snow layer blocks, see the fix to this in client.BlockMixin
+    } // this however makes the renderer render all sides of the snow layer, including those which are next to other snow layer blocks, see the fix to this in mixin.client.AbstractBlockStateMixin
 
 }

@@ -8,7 +8,7 @@
     "BlocksMixin"
   ],
   "client": [
-    "client.BlockMixin"
+    "client.AbstractBlockStateMixin"
   ],
   "injectors": {
     "defaultRequire": 1
